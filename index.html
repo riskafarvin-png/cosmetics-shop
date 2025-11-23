@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FR Cosmetics | Natural & Premium Beauty</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#fdf2f8',
+                            100: '#fce7f3',
+                            200: '#fbcfe8',
+                            300: '#f9a8d4',
+                            400: '#f472b6',
+                            500: '#ec4899', // pink-500
+                            600: '#db2777', // pink-600
+                            700: '#be185d',
+                            800: '#9d174d',
+                            900: '#831843',
+                            cream: '#f7f3f1',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f3f1; /* Brand cream */
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #db2777;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #be185d;
+        }
+        
+        .cart-sidebar {
+            transition: transform 0.3s ease-in-out;
+        }
+        .cart-open {
+            transform: translateX(0);
+        }
+        .cart-closed {
+            transform: translateX(100%);
+        }
+        .backdrop {
+            transition: opacity 0.3s ease-in-out, visibility 0.3s;
+        }
+        .backdrop-open {
+            opacity: 1;
+            visibility: visible;
+        }
+        .backdrop-closed {
+            opacity: 0;
+            visibility: hidden;
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-40 bg-white/80 backdrop-blur-md shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                    <span class="text-2xl font-bold text-brand-800 tracking-tight">FR Cosmetics</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#" class="text-gray-600 hover:text-brand-600 font-medium transition-colors">Shop</a>
+                    <a href="#" class="text-gray-600 hover:text-brand-600 font-medium transition-colors">About</a>
+                    <a href="#" class="text-gray-600 hover:text-brand-600 font-medium transition-colors">Ingredients</a>
+                    <a href="#" class="text-gray-600 hover:text-brand-600 font-medium transition-colors">Contact</a>
+                </div>
+
+                <!-- Cart Icon -->
+                <div class="flex items-center">
+                    <button onclick="toggleCart()" class="relative p-2 text-gray-600 hover:text-brand-600 transition-colors focus:outline-none">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                        </svg>
+                        <span id="cart-badge" class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-white transform translate-x-1/4 -translate-y-1/4 bg-brand-600 rounded-full opacity-0 transition-opacity duration-200">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="text-center lg:text-left z-10">
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight mb-6">
+                        Reveal Your <span class="text-brand-600">Natural</span> Radiance
+                    </h1>
+                    <p class="text-lg sm:text-xl text-gray-600 mb-8 max-w-2xl mx-auto lg:mx-0">
+                        Premium skincare infused with organic botanicals. Cruelty-free, sustainable, and designed to make you glow from within.
+                    </p>
+                    <button onclick="document.getElementById('shop').scrollIntoView({behavior: 'smooth'})" class="inline-block bg-brand-600 text-white font-semibold px-8 py-4 rounded-full shadow-lg hover:bg-brand-700 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        Shop Collection
+                    </button>
+                </div>
+                <div class="relative z-10">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl transform hover:scale-[1.02] transition-transform duration-500">
+                        <img src="https://placehold.co/800x600/fce7f3/9d174d?text=Natural+Beauty" alt="Hero Image" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+                    </div>
+                    <!-- Decorative blob -->
+                    <div class="absolute -top-10 -right-10 w-64 h-64 bg-brand-200 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob"></div>
+                    <div class="absolute -bottom-10 -left-10 w-64 h-64 bg-purple-200 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-2000"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop Section -->
+    <section id="shop" class="py-20 bg-white rounded-t-[3rem] shadow-[0_-20px_40px_-15px_rgba(0,0,0,0.05)]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Our Collection</h2>
+                <div class="w-24 h-1 bg-brand-600 mx-auto rounded-full"></div>
+            </div>
+            
+            <!-- Product Grid -->
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Products will be injected here by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 text-brand-300">FR Cosmetics</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Elevating beauty standards with nature's finest ingredients. Pure, potent, and proven.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Quick Links</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#" class="text-gray-400 hover:text-brand-300 transition-colors">Shop All</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-brand-300 transition-colors">Our Story</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-brand-300 transition-colors">Sustainability</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-brand-300 transition-colors">FAQs</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Stay Connected</h4>
+                    <div class="flex space-x-4 mb-6">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand-600 transition-colors">
+                            <span class="sr-only">Instagram</span>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand-600 transition-colors">
+                            <span class="sr-only">Twitter</span>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+                        </a>
+                    </div>
+                    <p class="text-gray-500 text-sm">&copy; 2023 FR Cosmetics. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-backdrop" class="fixed inset-0 bg-black/50 z-50 backdrop backdrop-closed" onclick="toggleCart()"></div>
+    <div id="cart-sidebar" class="fixed top-0 right-0 h-full w-full sm:w-[400px] bg-white shadow-2xl z-50 cart-sidebar cart-closed flex flex-col">
+        <!-- Cart Header -->
+        <div class="px-6 py-4 border-b border-gray-100 flex justify-between items-center bg-brand-50">
+            <h2 class="text-xl font-bold text-gray-900">Your Bag</h2>
+            <button onclick="toggleCart()" class="p-2 text-gray-500 hover:text-red-500 transition-colors focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Cart Items -->
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-6">
+            <!-- Cart items injected here -->
+            <div id="empty-cart-msg" class="text-center py-10">
+                <p class="text-gray-500 text-lg">Your bag is empty.</p>
+                <button onclick="toggleCart()" class="mt-4 text-brand-600 font-medium hover:underline">Start Shopping</button>
+            </div>
+        </div>
+
+        <!-- Cart Footer -->
+        <div class="border-t border-gray-100 p-6 bg-gray-50">
+            <div class="flex justify-between items-center mb-4">
+                <span class="text-gray-600">Subtotal</span>
+                <span id="cart-subtotal" class="text-xl font-bold text-gray-900">$0.00</span>
+            </div>
+            <p class="text-xs text-gray-500 mb-6 text-center">Shipping & taxes calculated at checkout</p>
+            <button onclick="checkout()" id="checkout-btn" class="w-full bg-gray-900 text-white font-bold py-4 rounded-xl hover:bg-brand-600 transition-colors shadow-lg disabled:opacity-50 disabled:cursor-not-allowed">
+                Checkout
+            </button>
+            <div id="checkout-msg" class="hidden mt-3 text-center text-sm font-medium text-green-600">
+                Thank you for your purchase!
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Data
+        const products = [
+            { id: 1, name: "Rose Glow Serum", price: 45.00, image: "https://placehold.co/400x400/fce7f3/9d174d?text=Rose+Serum" },
+            { id: 2, name: "Hydrating Night Cream", price: 52.00, image: "https://placehold.co/400x400/f3e8ff/6b21a8?text=Night+Cream" },
+            { id: 3, name: "Vitamin C Booster", price: 38.00, image: "https://placehold.co/400x400/ffedd5/c2410c?text=Vit+C" },
+            { id: 4, name: "Gentle Foam Cleanser", price: 28.00, image: "https://placehold.co/400x400/e0f2fe/0369a1?text=Cleanser" },
+            { id: 5, name: "Botanical Toner", price: 32.00, image: "https://placehold.co/400x400/dcfce7/15803d?text=Toner" },
+            { id: 6, name: "Silk Eye Cream", price: 48.00, image: "https://placehold.co/400x400/fae8ff/86198f?text=Eye+Cream" },
+            { id: 7, name: "Clay Detox Mask", price: 35.00, image: "https://placehold.co/400x400/f1f5f9/334155?text=Clay+Mask" },
+            { id: 8, name: "SPF 50 Daily Shield", price: 42.00, image: "https://placehold.co/400x400/fef3c7/b45309?text=SPF+50" },
+        ];
+
+        let cart = [];
+
+        // Initialization
+        window.onload = () => {
+            renderProducts();
+            renderCart();
+        };
+
+        // Render Products
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = products.map(product => `
+                <div class="group bg-white rounded-2xl p-4 hover:shadow-xl transition-all duration-300 border border-gray-50">
+                    <div class="relative overflow-hidden rounded-xl mb-4 aspect-square bg-gray-100">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                        <button onclick="addToCart(${product.id})" class="absolute bottom-4 right-4 bg-white text-brand-600 p-3 rounded-full shadow-md hover:bg-brand-600 hover:text-white transition-colors transform translate-y-12 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="px-2">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-1">${product.name}</h3>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-500 font-medium">$${product.price.toFixed(2)}</span>
+                            <button onclick="addToCart(${product.id})" class="text-sm font-semibold text-brand-600 hover:text-brand-800 md:hidden">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Cart Logic
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+
+            renderCart();
+            openCart();
+        }
+
+        function updateQuantity(productId, change) {
+            const itemIndex = cart.findIndex(item => item.id === productId);
+            if (itemIndex > -1) {
+                cart[itemIndex].quantity += change;
+                if (cart[itemIndex].quantity <= 0) {
+                    cart.splice(itemIndex, 1);
+                }
+                renderCart();
+            }
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            renderCart();
+        }
+
+        function renderCart() {
+            const cartContainer = document.getElementById('cart-items');
+            const badge = document.getElementById('cart-badge');
+            const subtotalEl = document.getElementById('cart-subtotal');
+            const emptyMsg = document.getElementById('empty-cart-msg');
+            const checkoutBtn = document.getElementById('checkout-btn');
+
+            // Update Badge
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            badge.innerText = totalItems;
+            badge.classList.toggle('opacity-0', totalItems === 0);
+
+            // Update Subtotal
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            subtotalEl.innerText = '$' + subtotal.toFixed(2);
+
+            // Toggle Empty State
+            if (cart.length === 0) {
+                cartContainer.innerHTML = '';
+                cartContainer.appendChild(emptyMsg);
+                emptyMsg.style.display = 'block';
+                checkoutBtn.disabled = true;
+                return;
+            }
+            
+            emptyMsg.style.display = 'none';
+            checkoutBtn.disabled = false;
+
+            // Render Items
+            cartContainer.innerHTML = cart.map(item => `
+                <div class="flex gap-4 animate-fadeIn">
+                    <div class="w-20 h-20 flex-shrink-0 rounded-lg overflow-hidden bg-gray-100 border border-gray-200">
+                        <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex-1 flex flex-col justify-between">
+                        <div class="flex justify-between items-start">
+                            <h4 class="text-sm font-semibold text-gray-900 line-clamp-2">${item.name}</h4>
+                            <button onclick="removeFromCart(${item.id})" class="text-gray-400 hover:text-red-500 transition-colors ml-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="flex justify-between items-center mt-2">
+                            <div class="flex items-center border border-gray-200 rounded-lg">
+                                <button onclick="updateQuantity(${item.id}, -1)" class="px-2 py-1 text-gray-600 hover:bg-gray-100 transition-colors rounded-l-lg">-</button>
+                                <span class="px-2 text-sm font-medium text-gray-900 min-w-[1.5rem] text-center">${item.quantity}</span>
+                                <button onclick="updateQuantity(${item.id}, 1)" class="px-2 py-1 text-gray-600 hover:bg-gray-100 transition-colors rounded-r-lg">+</button>
+                            </div>
+                            <span class="text-sm font-bold text-gray-900">$${(item.price * item.quantity).toFixed(2)}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Sidebar Toggles
+        function toggleCart() {
+            const sidebar = document.getElementById('cart-sidebar');
+            const backdrop = document.getElementById('cart-backdrop');
+            
+            if (sidebar.classList.contains('cart-closed')) {
+                openCart();
+            } else {
+                closeCart();
+            }
+        }
+
+        function openCart() {
+            const sidebar = document.getElementById('cart-sidebar');
+            const backdrop = document.getElementById('cart-backdrop');
+            sidebar.classList.remove('cart-closed');
+            sidebar.classList.add('cart-open');
+            backdrop.classList.remove('backdrop-closed');
+            backdrop.classList.add('backdrop-open');
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        }
+
+        function closeCart() {
+            const sidebar = document.getElementById('cart-sidebar');
+            const backdrop = document.getElementById('cart-backdrop');
+            sidebar.classList.remove('cart-open');
+            sidebar.classList.add('cart-closed');
+            backdrop.classList.remove('backdrop-open');
+            backdrop.classList.add('backdrop-closed');
+            document.body.style.overflow = '';
+        }
+
+        // Checkout
+        function checkout() {
+            const btn = document.getElementById('checkout-btn');
+            const msg = document.getElementById('checkout-msg');
+            
+            btn.disabled = true;
+            btn.innerHTML = '<svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Processing...';
+            
+            setTimeout(() => {
+                cart = [];
+                renderCart();
+                msg.classList.remove('hidden');
+                btn.innerHTML = 'Checkout';
+                
+                setTimeout(() => {
+                    msg.classList.add('hidden');
+                    closeCart();
+                }, 2000);
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
